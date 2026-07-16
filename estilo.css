@@ -1,0 +1,542 @@
+/* Configurações básicas de reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+    color: #333;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* --- HEADER --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: #111;
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo h1 {
+    color: #ff3838;
+    font-weight: bold;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Menu de navegação */
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+}
+
+.nav-menu ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    transition: color 0.3s;
+}
+
+.nav-menu ul li a:hover {
+    color: #ff3838;
+}
+
+/* Botão do menu hambúrguer (oculto no desktop) */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-toggle .bar {
+    height: 3px;
+    width: 25px;
+    background-color: white;
+    margin: 4px 0;
+    transition: 0.4s;
+}
+
+/* --- BOTÕES DE ACESSIBILIDADE E CARRINHO NO HEADER --- */
+.btn-acessibilidade {
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-acessibilidade:hover {
+    background-color: #555;
+    transform: scale(1.05);
+}
+
+.btn-carrinho {
+    background-color: #ff3838;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    position: relative;
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+.btn-carrinho:hover {
+    background-color: #e02828;
+    transform: scale(1.1);
+}
+
+#contador-carrinho {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: white;
+    color: #ff3838;
+    font-size: 11px;
+    font-weight: bold;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #ff3838;
+}
+
+/* --- SLIDER --- */
+.slider-container {
+    position: relative;
+    width: 100%;
+    max-height: 500px;
+    height: 60vh;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.slider {
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.prev-btn, .next-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    font-size: 20px;
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+.prev-btn:hover, .next-btn:hover {
+    background: #ff3838;
+}
+
+.prev-btn { left: 20px; }
+.next-btn { right: 20px; }
+
+
+/* --- GRID DE CARDS --- */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 50px 5%;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    padding-bottom: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.card-img-wrapper {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover .card-img-wrapper img {
+    transform: scale(1.1);
+}
+
+.card h3 {
+    margin: 15px 0 5px;
+}
+
+.card p {
+    color: #666;
+    padding: 0 15px;
+    min-height: 40px;
+}
+
+.preco {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+    color: #25d366;
+    margin: 10px 0;
+}
+
+/* --- BOTÕES DOS CARDS --- */
+.card-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 15px;
+    margin-top: 10px;
+}
+
+.btn-personalizar, .btn-pedir {
+    flex: 1;
+    padding: 10px 5px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-personalizar {
+    background-color: #f1f1f1;
+    color: #333;
+    border: 1px solid #ccc;
+}
+
+.btn-personalizar:hover {
+    background-color: #e0e0e0;
+}
+
+.btn-pedir {
+    background-color: #ff3838;
+    color: white;
+}
+
+.btn-pedir:hover {
+    background-color: #e02828;
+    transform: scale(1.05);
+}
+
+
+/* --- INTERFACE DO CARRINHO LATERAL --- */
+.carrinho-lateral {
+    position: fixed;
+    top: 0;
+    right: -350px; /* Escondido por padrão */
+    width: 350px;
+    height: 100%;
+    background-color: white;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.3s ease;
+}
+
+.carrinho-lateral.aberto {
+    right: 0; /* Exibe a barra */
+}
+
+.carrinho-header {
+    padding: 20px;
+    background-color: #111;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.fechar-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.itens-carrinho {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.carrinho-vazio {
+    text-align: center;
+    color: #888;
+    margin-top: 50px;
+}
+
+/* Item dentro do Carrinho */
+.item-no-carrinho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.item-info h4 {
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+.item-info span {
+    font-size: 13px;
+    color: #666;
+}
+
+.item-personalizacao {
+    font-size: 11px !important;
+    color: #ff3838 !important;
+    display: block;
+}
+
+.remover-item-btn {
+    background: none;
+    border: none;
+    color: #ff3838;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.carrinho-footer {
+    padding: 20px;
+    background-color: #f1f1f1;
+    border-top: 1px solid #ddd;
+}
+
+.total-container {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.btn-finalizar {
+    width: 100%;
+    background-color: #25d366;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-finalizar:hover {
+    background-color: #1ebe57;
+}
+
+
+/* --- CORES DO MODO ESCURO (TEMA) --- */
+body.modo-escuro {
+    background-color: #181818;
+    color: #f1f1f1;
+}
+
+body.modo-escuro .card {
+    background-color: #242424;
+    color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+body.modo-escuro .card p {
+    color: #ccc;
+}
+
+body.modo-escuro .btn-personalizar {
+    background-color: #333;
+    color: #fff;
+    border-color: #555;
+}
+
+body.modo-escuro .btn-personalizar:hover {
+    background-color: #444;
+}
+
+body.modo-escuro .carrinho-lateral {
+    background-color: #242424;
+    color: white;
+}
+
+body.modo-escuro .carrinho-footer {
+    background-color: #1a1a1a;
+    border-top: 1px solid #333;
+}
+
+body.modo-escuro .item-no-carrinho {
+    border-bottom: 1px solid #333;
+}
+
+body.modo-escuro .item-info span {
+    color: #aaa;
+}
+
+
+/* --- RODAPÉ --- */
+.footer {
+    background-color: #111;
+    color: #fff;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.social-media {
+    margin-bottom: 15px;
+}
+
+.social-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    background-color: #333;
+    color: white;
+    margin: 0 10px;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 20px;
+    transition: transform 0.4s ease, background-color 0.4s ease;
+}
+
+.social-icon:hover {
+    transform: rotate(360deg) scale(1.1);
+}
+
+.facebook:hover { background-color: #3b5998; }
+.instagram:hover { background-color: #e1306c; }
+.tiktok:hover { background-color: #000000; box-shadow: 0 0 10px #25d366; }
+
+.copyright p {
+    font-size: 14px;
+    color: #bbb;
+}
+
+
+/* --- WHATSAPP FLUTUANTE --- */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+
+
+/* --- RESPONSIVIDADE (MOBILE) --- */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        display: none;
+        width: 100%;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        background-color: #111;
+        text-align: center;
+    }
+
+    .nav-menu.active {
+        display: block;
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+    }
+
+    .nav-menu ul li a {
+        display: block;
+        padding: 15px;
+    }
+
+    .carrinho-lateral {
+        width: 100%;
+        right: -100%;
+    }
+}

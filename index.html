@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Pizza</title>
+    <link rel="stylesheet" href="./estilo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <h1>La Pizza</h1> 
+        </div>
+        
+        <div class="header-actions">
+            <button class="btn-acessibilidade" id="toggle-tema" aria-label="Alternar Tema">
+                <i class="fas fa-moon"></i> <span id="texto-tema">Modo Escuro</span>
+            </button>
+
+            <button class="btn-carrinho" id="abrir-carrinho" aria-label="Ver Carrinho">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="contador-carrinho">0</span>
+            </button>
+        </div>
+
+        <button class="menu-toggle" aria-label="Abrir Menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Cardápio</a></li>
+                <li><a href="#">Sobre Nós</a></li>
+                <li><a href="#">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="carrinho-lateral" class="carrinho-lateral">
+        <div class="carrinho-header">
+            <h2>Seu Carrinho</h2>
+            <button id="fechar-carrinho" class="fechar-btn">&times;</button>
+        </div>
+        <div id="itens-carrinho" class="itens-carrinho">
+            <p class="carrinho-vazio">Seu carrinho está vazio.</p>
+        </div>
+        <div class="carrinho-footer">
+            <div class="total-container">
+                <strong>Total:</strong>
+                <span id="total-carrinho">R$ 0,00</span>
+            </div>
+            <button id="enviar-whatsapp" class="btn-finalizar">Finalizar no WhatsApp</button>
+        </div>
+    </div>
+
+    <section class="slider-container">
+        <div class="slider">
+            <div class="slide active"><img src="imagem/pizza1.png" alt="Pizza 1"></div>
+            <div class="slide"><img src="imagem/calabresa.png" alt="Pizza 2"></div>
+            <div class="slide"><img src="imagem/margherita.png" alt="Pizza 3"></div>
+            <div class="slide"><img src="imagem/quatroqueijo.png" alt="Pizza 4"></div>
+            <div class="slide"><img src="imagem/portuguesa.png" alt="Pizza 5"></div>
+            <div class="slide"><img src="imagem/frangocatu.png" alt="Pizza 6"></div>
+            <div class="slide"><img src="imagem/pepperoni.png" alt="Pizza 7"></div>
+            <div class="slide"><img src="imagem/chocolate.png" alt="Pizza 8"></div>
+        </div>
+        <button class="prev-btn" aria-label="Voltar"><i class="fas fa-chevron-left"></i></button>
+        <button class="next-btn" aria-label="Avançar"><i class="fas fa-chevron-right"></i></button>
+    </section>
+
+    <main class="cards-container">
+        <div class="card">
+            <div class="card-img-wrapper">
+                <img src="imagem/calabresa.png" alt="Calabresa">
+            </div>
+            <h3>Calabresa</h3>
+            <p>Clássica com cebola e orégano.</p>
+            <span class="preco">R$ 45,00</span>
+            <div class="card-buttons">
+                <button class="btn-personalizar" onclick="personalizarPizza('Calabresa', 45.00)">Personalizar</button>
+                <button class="btn-pedir" onclick="adicionarAoCarrinho('Calabresa', 45.00)">Adicionar</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-wrapper">
+                <img src="imagem/margherita.png" alt="Margherita">
+            </div>
+            <h3>Margherita</h3>
+            <p>Manjericão fresco e muçarela.</p>
+            <span class="preco">R$ 45,00</span>
+            <div class="card-buttons">
+                <button class="btn-personalizar" onclick="personalizarPizza('Margherita', 45.00)">Personalizar</button>
+                <button class="btn-pedir" onclick="adicionarAoCarrinho('Margherita', 45.00)">Adicionar</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-wrapper">
+                <img src="imagem/quatroqueijo.png" alt="Quatro Queijos">
+            </div>
+            <h3>Quatro Queijos</h3>
+            <p>O melhor blend de queijos.</p>
+            <span class="preco">R$ 48,00</span>
+            <div class="card-buttons">
+                <button class="btn-personalizar" onclick="personalizarPizza('Quatro Queijos', 48.00)">Personalizar</button>
+                <button class="btn-pedir" onclick="adicionarAoCarrinho('Quatro Queijos', 48.00)">Adicionar</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-wrapper">
+                <img src="imagem/portuguesa.png" alt="Portuguesa">
+            </div>
+            <h3>Portuguesa</h3>
+            <p>Presunto, ovos, ervilha e cebola.</p>
+            <span class="preco">R$ 48,00</span>
+            <div class="card-buttons">
+                <button class="btn-personalizar" onclick="personalizarPizza('Portuguesa', 48.00)">Personalizar</button>
+                <button class="btn-pedir" onclick="adicionarAoCarrinho('Portuguesa', 48.00)">Adicionar</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-wrapper">
+                <img src="imagem/frangocatu.png" alt="Frango com Catupiry">
+            </div>
+            <h3>Frango c/ Catupiry</h3>
+            <p>Frango desfiado com o legítimo Catupiry.</p>
+            <span class="preco">R$ 48,00</span>
+            <div class="card-buttons">
+                <button class="btn-personalizar" onclick="personalizarPizza('Frango c/ Catupiry', 48.00)">Personalizar</button>
+                <button class="btn-pedir" onclick="adicionarAoCarrinho('Frango c/ Catupiry', 48.00)">Adicionar</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-wrapper">
+                <img src="imagem/pepperoni.png" alt="Pepperoni">
+            </div>
+            <h3>Pepperoni</h3>
+            <p>Fatias de pepperoni bem crocantes.</p>
+            <span class="preco">R$ 50,00</span>
+            <div class="card-buttons">
+                <button class="btn-personalizar" onclick="personalizarPizza('Pepperoni', 50.00)">Personalizar</button>
+                <button class="btn-pedir" onclick="adicionarAoCarrinho('Pepperoni', 50.00)">Adicionar</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-wrapper">
+                <img src="imagem/chocolate.png" alt="Chocolate">
+            </div>
+            <h3>Chocolate</h3>
+            <p>Chocolate ao leite com morangos.</p>
+            <span class="preco">R$ 50,00</span>
+            <div class="card-buttons">
+                <button class="btn-personalizar" onclick="personalizarPizza('Chocolate', 50.00)">Personalizar</button>
+                <button class="btn-pedir" onclick="adicionarAoCarrinho('Chocolate', 50.00)">Adicionar</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-wrapper">
+                <img src="imagem/vegana.png" alt="Vegana">
+            </div>
+            <h3>Vegana</h3>
+            <p>Mix de legumes grelhados e queijo vegano.</p>
+            <span class="preco">R$ 52,00</span>
+            <div class="card-buttons">
+                <button class="btn-personalizar" onclick="personalizarPizza('Vegana', 52.00)">Personalizar</button>
+                <button class="btn-pedir" onclick="adicionarAoCarrinho('Vegana', 52.00)">Adicionar</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="social-media">
+            <a href="#" class="social-icon facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon tiktok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 La Pizza. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5500999999999" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+    <script src="./script.js"></script>
+</body>
+</html>
